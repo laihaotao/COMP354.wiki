@@ -35,7 +35,7 @@ Here is some important rule we need to keep in mind. For more detailed rule spec
 
 ## Evolve
 
-If you have a card in your hand says "evolves from X" and X is the name of a Pokemon you had in play. You may play that card in your hand on the top of the Pokemon X. This is called "evolving" a Pokemon. Evolving is only allowed once on per turn. But you can evolve the Pokemon from Active place or Bench.  
+If you have a card in your hand says "evolves from X" and X is the name of a Pokemon you had in play. You may play that card in your hand on the top of the Pokemon X. This is called "evolving" a Pokemon. You can evolve the Pokemon from Active place or Bench. And you can perform evolve as many times as you want.  
 You can only evolve from Basic to Stage 1 or from Stage 1 to Stage 2, evolving from Basic to Stage 2 is not allowed. Also neither player can evolve a Pokemon on its first turn in play.
 
 ## Trainer Card
