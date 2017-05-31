@@ -15,7 +15,13 @@ In this section, we are going the give a detailed specification of all the featu
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/uc9.png?raw=true" width="450" alt="use case 9">
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/uc10.png?raw=true" width="450" alt="use case 10">
 
-
-# Non-functional Requirement
-
 # Constraints and Quality Standards
+
+The game's name Pokemon Go Back will be referred as PGB in the following section.
+
+- Documentation. PGB's components, functions, algorithms and design will be fully documented;
+- Ease of Play. PGB will be user-friendly. By developing clear views and comprehensive user interface, PGB will be a system that feels familiar and intuitive to use.;
+- Speed. PGB will perform at a satisfactory speed, which will directly contribute to its practicality and real-world usability;
+- Extensive error-handling. Through rigorous testing and exception handling, DSG will handle errors invisible to the user, and always fulfil the minimum guarantee of each system requirement;
+- Modularity. By making each feature as a separate module, PGB will be an extensible system to which adding new features is easy;
+- Open Source. PGB will be an open source project, which means all of its code will be publically available through an open Git repository. Through public contributions, PGB will be an application which is constantly being improved.
