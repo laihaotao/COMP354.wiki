@@ -4,4 +4,4 @@ There are basically three types of card in the game, the most important type, of
 
 This document will serve as a guide that describes the development process of the Pokemon Go Back card game from beginning to end. There are totally three deliverables during the development period. In each deliverable, we will focus on different aspects of the project. Basically, the first iteration will build the fundamental rules and features of the game and the following iterations will be the optimization, add more features or improve the user experience.The detail is listed below:
 
-<img src="https://github.com/laihaotao/COMP354/blob/master/img/deliverable1.png?raw=true" width="450" alt="deliverable 1">
+<img src="https://github.com/laihaotao/COMP354/blob/master/img/deliverable1.png?raw=true" width="550" alt="deliverable 1">
