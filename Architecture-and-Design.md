@@ -34,7 +34,7 @@ Here is a [link](https://github.com/laihaotao/COMP354/tree/master/src/main/java/
 
 Since it is a game, we need interaction between the player and the computer. The game controller will be the thing who responsible for communication between the user and the background logic. For each operable UI component, we have a listener related to it. A listener is a call back interface when the condition is met a specific method will be executed to perform the corresponding action and send the result back to the UI for rendering to let the user know what happened.
 
-In our design, we named the game controller as `[GameBoard.java](https://github.com/laihaotao/COMP354/blob/master/src/main/java/game/GameBoard.java)`, its UML is following:
+In our design, we named the game controller as [`GameBoard.java`](https://github.com/laihaotao/COMP354/blob/master/src/main/java/game/GameBoard.java), its UML is following:
 
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/gameboard_uml.png" alt="gameboard_uml">
 
@@ -76,22 +76,40 @@ retreat: EnergyCost{colorless=1, water=0, lightning=0, psychic=0, fight=0};
 }
 ```
 
-In order to achieve that, we design the `[CardParser.java](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/cards/CardParser.java)` class as the following UML shown:
+In order to achieve that, we design the [`CardParser.java`](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/cards/CardParser.java) class as the following UML shown:
 
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/cardparser_unl.png" width="450" alt="cardparser">
 
 There are three fields and three methods:
 
-- logger. It is just used for log4j to output message only for debug purpose;
-- br. It is the BufferedReader object that used to read the description file;
-- carMap. It is a map that taking an integer as key and a card corresponding to that key as value. This map will be used by the `DeckParser.java` which will be explained later.
-- getCardMap(). Only an accessor for the cardMap.
-- buildCard(). When the CardParser created this method will be called in the constructor of CardParser. It is used to parse all cards in the cards description file.
-- createCard(). The parse job is doing here, it is a private and a core method that used by the `buildCard(`) which will set the value reading from the file to the card object.
+- `logger`. It is just used for log4j to output message only for debug purpose;
+- `br`. It is the BufferedReader object that used to read the description file;
+- `carMap`. It is a map that taking an integer as key and a card corresponding to that key as value. This map will be used by the `DeckParser.java` which will be explained later.
+- `getCardMap()`. Only an accessor for the cardMap.
+- `buildCard()`. When the CardParser created this method will be called in the constructor of CardParser. It is used to parse all cards in the cards description file.
+- `createCard()`. The parse job is doing here, it is a private and a core method that used by the `buildCard(`) which will set the value reading from the file to the card object.
 
 ### Deck Parser
 
-The `[DeckParser.java](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/cards/DeckParser.java)` should be the easiest one among all the three parsers.
+The [`DeckParser.java`](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/cards/DeckParser.java) should be the easiest one among all the three parsers.
+
+Since each line in the deck's description file is an index to a card. Basically, the job for the deck parser is to read the index and find the card. Finally, return a list of the cards following the exact order in the file. The UML of the [`DeckParser.java`](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/cards/DeckParser.java) is shown following:
+
+<img src="https://github.com/laihaotao/COMP354/blob/master/img/deckparser_uml.png" width="450" alt="deckparser_uml">
+
+It contains three fields and two methods:
+
+- `deck`. It is exactly the list of cards described by the deck file;
+- `br`. It is the BufferedReader object that used to read the description file;
+- `cardParser`. It is the parser we used to parse the card description file;
+- `getDeck()`. An accessor of variable deck;
+- `buildDeck()`. It uses to get a copy of the corresponding card specified by the key in deck file.
 
 ## UI Components
+
+In this project, we are using `JavaFx` as the GUI framework. All components we used is provided by that framework. The idea of building the GUI is that we use a bunch of views to represent different objects, the hierarchical diagram of our project is shown following:
+
+<img src="https://github.com/laihaotao/COMP354/blob/master/img/uiview.png" width="450" alt="ui_view">
+
+Here is a [link](https://github.com/laihaotao/COMP354/tree/master/src/main/java/ui) to the code in the UI package.
 

@@ -1,7 +1,7 @@
 #### [Introduction](https://github.com/laihaotao/COMP354/wiki/Introduction)
 #### [Installation](https://github.com/laihaotao/COMP354/wiki/Installation)
 #### [Requirement](https://github.com/laihaotao/COMP354/wiki/Requirement)
-#### [Architecture](https://github.com/laihaotao/COMP354/wiki/Architecture-and-Design)
+#### [Architecture and Design](https://github.com/laihaotao/COMP354/wiki/Architecture-and-Design)
 #### [GUI Decisions](https://github.com/laihaotao/COMP354/wiki/GUI-Decisions)
 #### [Testing Plans](https://github.com/laihaotao/COMP354/wiki/Testing-Plans)
 #### [System Behaviour Analysis](https://github.com/laihaotao/COMP354/wiki/System-Behaviour-Analysis)
