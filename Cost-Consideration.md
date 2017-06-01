@@ -7,7 +7,7 @@ For the expected fixed cost of our game, we will estimate it basing on the cost 
 ##### Variable Cost(first iteration)
 
 ```
-      \     | Expert  | Other members (6) | Total
+            | Expert  | Other members (6) | Total
 ----------- |---------|-------------------|------
 Workhours   | 92      | 52/each           | 404
 Wage        | $28/hour| $28/hour          | $28/hour
@@ -18,6 +18,7 @@ Total       | $2576   | $8736             | $11312
 
 ```
 Categories | Workplace  | Office Appliance | Total
+-----------|------------|------------------|--------
 Cost       | $800/month | $1400/person     | $10600
 ```
 
