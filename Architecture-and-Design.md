@@ -50,7 +50,9 @@ In that 3 types of description file, each item in cards description file has an 
 
 ## Parser
 
-In order to get the useful information stored in the description files, we need a program to parse the files and create a data structure that stores the critical information for the further processing. The program can do that job is referred as the parser. Since we have 3 kinds of description file, so we need 3 parsers.
+In order to get the useful information stored in the description files, we need a program to parse the files and create a data structure that stores the critical information for the further processing. The program can do that job is referred as the parser. Since we have 3 kinds of description file, so we need 3 parsers. The following diagram show the detail of the parser design:
+
+<img src="https://github.com/laihaotao/COMP354/blob/master/img/parser.png" alt="parser_detail">
 
 ### Ability Parser
 
