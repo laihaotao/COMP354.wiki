@@ -34,7 +34,9 @@ Here is a [link](https://github.com/laihaotao/COMP354/tree/master/src/main/java/
 
 Since it is a game, we need interaction between the player and the computer. The game controller will be the thing who responsible for communication between the user and the background logic. For each operable UI component, we have a listener related to it. A listener is a call back interface when the condition is met a specific method will be executed to perform the corresponding action and send the result back to the UI for rendering to let the user know what happened.
 
-In our design, we named the game controller as [`GameBoard.java`](https://github.com/laihaotao/COMP354/blob/master/src/main/java/game/GameBoard.java), its UML is following:
+<img src="https://github.com/laihaotao/COMP354/blob/master/img/gamecontroller.png" alt="gamecontroller">
+
+In our design, we named the core part of game controller as [`GameBoard.java`](https://github.com/laihaotao/COMP354/blob/master/src/main/java/game/GameBoard.java), its UML is following:
 
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/gameboard_uml.png" alt="gameboard_uml">
 
