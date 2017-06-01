@@ -6,4 +6,4 @@ This document will serve as a guide that describes the development process of Po
 
 This project is hosted on the GitHub, you can go to the project homepage [here](https://github.com/laihaotao/COMP354).
 
-This project is using the GitHub issue system to track the bug, you can find check out all issue [here](https://github.com/laihaotao/COMP354/issues?utf8=%E2%9C%93&q=is%3Aall).
+This project is using the GitHub issue system to track bugs, you can check out all issue [here](https://github.com/laihaotao/COMP354/issues?utf8=%E2%9C%93&q=is%3Aall).
