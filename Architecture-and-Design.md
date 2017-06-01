@@ -16,7 +16,29 @@ As you see, each triangle represents a module. Each module can be a single class
 
 ## Card
 
+According to the project description, we have three kinds of card in the game, they are:
+
+- Energy card;
+- Pokemon card;
+- Trainer card;
+
+In order to represent those cards, we create a class for each type of card and all that card classes inherit from an abstract super class. The relation between them as the following figure shown:
+
+<img src="https://github.com/laihaotao/COMP354/blob/master/img/card_uml.png" alt="card_uml">
+
+As we saw, in the card class we have a bunch of setters using the result from the parser to represent the feature what the card is and what can the card do.
+
+Here is a [link](https://github.com/laihaotao/COMP354/tree/master/src/main/java/card) to the code.
+
 ## Game Controller
+
+Since it is a game, we need interaction between the player and the computer. The game controller will be the thing who responsible for communication between the user and the background logic. For each operable UI component, we have a listener related to it. A listener is a call back interface when the condition is met a specific method will be executed to perform the corresponding action and send the result back to the UI for rendering to let the user know what happened.
+
+In our design, we named the game controller as `[GameBoard.java](https://github.com/laihaotao/COMP354/blob/master/src/main/java/game/GameBoard.java)`, its UML is following:
+
+<img src="https://github.com/laihaotao/COMP354/blob/master/img/gameboard_uml.png" alt="gameboard_uml">
+
+Get rid of the setters and getters, the methods begin with `on` are the listener and other methods do exactly what the method's name say.
 
 ## Description file
 
@@ -54,7 +76,7 @@ retreat: EnergyCost{colorless=1, water=0, lightning=0, psychic=0, fight=0};
 }
 ```
 
-In order to achieve that, we design the `CardParser.java` class as the following UML shown:
+In order to achieve that, we design the `[CardParser.java](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/cards/CardParser.java)` class as the following UML shown:
 
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/cardparser_unl.png" width="450" alt="cardparser">
 
@@ -65,11 +87,11 @@ There are three fields and three methods:
 - carMap. It is a map that taking an integer as key and a card corresponding to that key as value. This map will be used by the `DeckParser.java` which will be explained later.
 - getCardMap(). Only an accessor for the cardMap.
 - buildCard(). When the CardParser created this method will be called in the constructor of CardParser. It is used to parse all cards in the cards description file.
-- createCard(). It is a private method that used by the buildCard() method which will set the value reading from the file to the card object.
+- createCard(). The parse job is doing here, it is a private and a core method that used by the `buildCard(`) which will set the value reading from the file to the card object.
 
 ### Deck Parser
 
-
+The `[DeckParser.java](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/cards/DeckParser.java)` should be the easiest one among all the three parsers.
 
 ## UI Components
 
