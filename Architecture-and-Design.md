@@ -1,16 +1,16 @@
 # OverView
 
-According to the requirement and rule, we can abstract the them into the following figure:
+According to the requirement and rule, we can abstract them into the following figure:
 
-<img src="https://github.com/laihaotao/COMP354/blob/master/img/overview.png" width="450" alt="overview">
+<img src="https://github.com/laihaotao/COMP354/blob/master/img/overview.png" width="850" alt="overview">
 
 The steps described above are simple and easy to understand except the "player turn" part. In this part, we need to follow the [rule](https://github.com/laihaotao/COMP354/wiki/Rule#parts-of-a-turn) specification executing the following processes:
 
-<img src="https://github.com/laihaotao/COMP354/blob/master/img/playturn.png" width="450" alt="playerturn">
+<img src="https://github.com/laihaotao/COMP354/blob/master/img/playerturn.png" width="850" alt="playerturn">
 
 In order to achieve the goal, we plan to split the whole game into several modules as follow:
 
-<img src="https://github.com/laihaotao/COMP354/blob/master/img/classrelation.png" width="450" alt="classrelation">
+<img src="https://github.com/laihaotao/COMP354/blob/master/img/classrelation.png" width="850" alt="classrelation">
 
 As you see, each triangle represents a module. Each module can be a single class or a package contains more than one class. In the following section, we are going to discuss them one by one.
 
@@ -34,15 +34,42 @@ In order to get the useful information stored in the description files, we need 
 
 Before we go into the Card Parser, let's see what the cards description file looks like:
 
-> Pikachu\:pokemon\:cat\:basic\:cat\:lightning\:60\:retreat\:cat\:colorless\:1\:attacks\:cat\:colorless\:1\:5,cat\:colorless\:2\:6
+> `Pikachu:pokemon:cat:basic:cat:lightning:60:retreat:cat:colorless:1:attacks:cat:colorless:1:5,cat:colorless:2:6`
 
 Here is the explanation of that line:
 
 > Pikachu is a basic Pokemon with is a lightning type and has 60 HP. It retreats for the cost of 1 colorless energy. It has two attacks, the first taking 1 colorless energy and being described on line 5 of abilities.txt, and the second taking 2 colorless energy and being described on line 6 of abilities.txt.
 
-<img src="https://github.com/laihaotao/COMP354/blob/master/img/cardparser_uml.png" width="450" alt="cardparser">
+The information we would like to get from that line is following:
+
+```
+Pikachu {
+stage: basic;
+type: lightning;
+hp: 60;
+Nuzzle: EnergyCost{colorless=1, water=0, lightning=0, psychic=0, fight=0}
+Quick Attack: EnergyCost{colorless=2, water=0, lightning=0, psychic=0, fight=0}
+;
+retreat: EnergyCost{colorless=1, water=0, lightning=0, psychic=0, fight=0};
+}
+```
+
+In order to achieve that, we design the `CardParser.java` class as the following UML shown:
+
+<img src="https://github.com/laihaotao/COMP354/blob/master/img/cardparser_unl.png" width="450" alt="cardparser">
+
+There are three fields and three methods:
+
+- logger. It is just used for log4j to output message only for debug purpose;
+- br. It is the BufferedReader object that used to read the description file;
+- carMap. It is a map that taking an integer as key and a card corresponding to that key as value. This map will be used by the `DeckParser.java` which will be explained later.
+- getCardMap(). Only an accessor for the cardMap.
+- buildCard(). When the CardParser created this method will be called in the constructor of CardParser. It is used to parse all cards in the cards description file.
+- createCard(). It is a private method that used by the buildCard() method which will set the value reading from the file to the card object.
 
 ### Deck Parser
+
+
 
 ## UI Components
 
