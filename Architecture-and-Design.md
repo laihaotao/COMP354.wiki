@@ -56,6 +56,26 @@ In order to get the useful information stored in the description files, we need 
 
 ### Ability Parser
 
+The first step is passing the [abilities.txt](https://github.com/laihaotao/COMP354/blob/master/src/main/resources/abilities.txt) file into the [LanguageTokenizer](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/tokenizer/LanguageTokenizer.java). The language tokenizer goes through the file one line at a time and separates the lines into a series of tokens. 
+
+For example, 
+
+`Circle Circuit:dam:target:opponent-active:20,dam:target:opponent-active:20*count[target:your-bench]`
+
+Will be parsed as 
+
+![This series of tokens](https://github.com/laihaotao/COMP354/blob/master/img/TokenExample.png)
+
+Once every line in abilities.txt has been parsed to a series of tokens, [AbilityParser.java](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/abilities/AbilitiesParser.java) takes the tokens and creates an [AbilityTemplate](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/abilities/AbilityTemplate.java) instance for each ability. The ability template contains a list of [AbilityPart](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/abilities/AbilityPart.java) instances to represent each "sub" ability in the ability. For example, the Circle Circuit ability shown above will have two "dam" parts, one of them with value 20 and the other with a multiplication as it's value. 
+
+![](https://github.com/laihaotao/COMP354/blob/master/img/AbilityPartExample.png)
+
+Each Ability Part contains a series of [Property](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/commons/Property.java) instances that contain information such as the target, the destionation or tokens. 
+
+In the example above,  each "dam" part contains a property for Target and one for the Amount.
+
+The AbilityTemplate instances are then attached to [Ability](https://github.com/laihaotao/COMP354/blob/master/src/main/java/card/Ability.java) instances when it's time to link them to the cards. 
+
 ### Card Parser
 
 Before we go into the Card Parser, let's see what the cards description file looks like:
