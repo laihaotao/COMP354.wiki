@@ -50,7 +50,7 @@ According to the [rule](https://github.com/laihaotao/COMP354/wiki/Rule), there a
 
 Abilities Description File:
 
-As the name suggests, the file will describe the abilities. Each line will contain the name of an ability, the damage, and if it is multiple, or single target.
+As the name suggests, the file will describe the abilities. Each line will contain a description of an ability. It usually has the name, the damage, and specifies if it a single, or multiple target.
 
 Here is an important note: since each line gives a description of an ability, we store each of those lines in an array of Strings which allow us to access any of these lines faster and the index of this array will serve us as our ability primary key.
 
@@ -73,13 +73,15 @@ You may find all these files can be found under directory [`./src/main/resources
 
 ## Parser
 
-In order to get the useful information stored in the description files, we need a program to parse the files and create a data structure that stores the critical information for the further processing. The program can do that job is referred as the parser. Since we have 3 kinds of description file, so we need 3 parsers. The following diagram show the detail of the parser design:
+In order to get the computer to read the description files and create cards based on that information. Therefore, we need a program to read the files, store the data in a structural way to make it easy to process. Any program that shares this purpose is called a parser. Since we have 3 kinds of description files, we need 3 different parsers. The following diagram show the detail of the parser design:
 
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/parser.png" alt="parser_detail">
 
 ### Ability Parser
 
 The first step is passing the [abilities.txt](https://github.com/laihaotao/COMP354/blob/master/src/main/resources/abilities.txt) file into the [LanguageTokenizer](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/tokenizer/LanguageTokenizer.java). The language tokenizer goes through the file one line at a time and separates the lines into a series of tokens. 
+
+Note: Tokens are the various Java program elements which are identified by the compiler. A token is the smallest element of a program that is meaningful to the compiler. Tokens supported in Java include keywords, variables, constants, special characters, operations etc. Source: http://ecomputernotes.com/java/what-is-java-language/what-is-java-tokens
 
 For example, 
 
@@ -89,41 +91,44 @@ Will be parsed as
 
 ![This series of tokens](https://github.com/laihaotao/COMP354/blob/master/img/TokenExample.png)
 
-Once every line in abilities.txt has been parsed to a series of tokens, [AbilityParser.java](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/abilities/AbilitiesParser.java) takes the tokens and creates an [AbilityTemplate](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/abilities/AbilityTemplate.java) instance for each ability. The ability template contains a list of [AbilityPart](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/abilities/AbilityPart.java) instances to represent each "sub" ability in the ability. For example, the Circle Circuit ability shown above will have two "dam" parts, one of them with value 20 and the other with a multiplication as it's value. 
+Once every line in abilities.txt has been parsed to a series of tokens, [AbilityParser.java](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/abilities/AbilitiesParser.java) takes the tokens and creates an [AbilityTemplate](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/abilities/AbilityTemplate.java) instance for each ability. The ability template contains a list of [AbilityPart](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/abilities/AbilityPart.java) instances to represent each "sub" ability in the ability. For example, the Circle Circuit ability (shown above) will have an ability template containing two "sub" abilities as it has two "dam" parts, one of them has a value of 20 and the other has a multiplication of 20 and the number Pokémon in your bench.
 
 ![](https://github.com/laihaotao/COMP354/blob/master/img/AbilityPartExample.png)
 
-Each Ability Part contains a series of [Property](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/commons/Property.java) instances that contain information such as the target, the destionation or tokens. 
+Each Ability Part contains a series of [Property](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/commons/Property.java) instances that contains information such as the target, a destination and tokens.
 
-In the example above,  each "dam" part contains a property for Target and one for the Amount.
+In the example above,  each "dam" part contains a property for the Target and one for the Amount.
 
 The AbilityTemplate instances are then attached to [Ability](https://github.com/laihaotao/COMP354/blob/master/src/main/java/card/Ability.java) instances when it's time to link them to the cards. 
 
+Each ability that I load from file is a new AbilityTemplate instance (ex: new AbilityTemplate()). Those ability templates are then attached to Ability instances in the CardParser along with the cost
+
+
 ### Card Parser
 
-Before we go into the Card Parser, let's see what the cards description file looks like:
+Before explaining how the Card Parser works, let's see what a line from the cards description file looks like:
 
 > `Pikachu:pokemon:cat:basic:cat:lightning:60:retreat:cat:colorless:1:attacks:cat:colorless:1:5,cat:colorless:2:6`
 
 Here is the explanation of that line:
 
-> Pikachu is a basic Pokemon with is a lightning type and has 60 HP. It retreats for the cost of 1 colorless energy. It has two attacks, the first taking 1 colorless energy and being described on line 5 of abilities.txt, and the second taking 2 colorless energy and being described on line 6 of abilities.txt.
+> Pikachu is a basic Pokemon which is a lightning type and has 60 HP. It retreats for the cost of 1 colorless energy. It has two attacks. The first attack takes 1 colorless energy and the description is associated with 5th line of abilities.txt. The second attack takes 2 colorless energy which is described on line 6 of abilities.txt.
 
 The information we would like to get from that line is following:
 
 ```
-Pikachu {
+PokemonCard {
+name: Pikachu
 stage: basic;
 type: lightning;
 hp: 60;
-Nuzzle: EnergyCost{colorless=1, water=0, lightning=0, psychic=0, fight=0}
-Quick Attack: EnergyCost{colorless=2, water=0, lightning=0, psychic=0, fight=0}
-;
 retreat: EnergyCost{colorless=1, water=0, lightning=0, psychic=0, fight=0};
+Nuzzle: EnergyCost{colorless=1, water=0, lightning=0, psychic=0, fight=0};
+Quick Attack: EnergyCost{colorless=2, water=0, lightning=0, psychic=0, fight=0};
 }
 ```
 
-In order to achieve that, we design the [`CardParser.java`](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/cards/CardParser.java) class as the following UML shown:
+In order to achieve that, we designed the [`CardParser.java`](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/cards/CardParser.java) class as the following UML shown:
 
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/cardparser_unl.png" width="450" alt="cardparser">
 
@@ -131,7 +136,7 @@ There are three fields and three methods:
 
 - `logger`. It is just used for log4j to output message only for debug purpose;
 - `br`. It is the BufferedReader object that used to read the description file;
-- `carMap`. It is a map that taking an integer as key and a card corresponding to that key as value. This map will be used by the `DeckParser.java` which will be explained later.
+- `cardMap`. It is a map that takes an integer as key and a card corresponding to that key as value. This map will be used by the `DeckParser.java` which will be explained later.
 - `getCardMap()`. Only an accessor for the cardMap.
 - `buildCard()`. When the CardParser created this method will be called in the constructor of CardParser. It is used to parse all cards in the cards description file.
 - `createCard()`. The parse job is doing here, it is a private and a core method that used by the `buildCard(`) which will set the value reading from the file to the card object.
