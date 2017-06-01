@@ -1,6 +1,6 @@
 # OverView
 
-According to the requirement and rule, we can abstract them into the following figure:
+According to the requirements and rules, we can abstract them into the following figure:
 
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/overview.png" width="850" alt="overview">
 
@@ -16,7 +16,7 @@ As you see, each triangle represents a module. Each module can be a single class
 
 ## Card
 
-According to the project description, we have three kinds of card in the game, they are:
+According to the project description, we have three kinds of cards in the game, they are:
 
 - Energy card;
 - Pokemon card;
@@ -32,21 +32,44 @@ Here is a [link](https://github.com/laihaotao/COMP354/tree/master/src/main/java/
 
 ## Game Controller
 
-Since it is a game, we need interaction between the player and the computer. The game controller will be the thing who responsible for communication between the user and the background logic. For each operable UI component, we have a listener related to it. A listener is a call back interface when the condition is met a specific method will be executed to perform the corresponding action and send the result back to the UI for rendering to let the user know what happened.
+Since it is a game, there is interaction between the player and the computer. The game controller will be responsible for the communication between the user and the computer with a background logic. For each operable UI component, there is a listener related to it. A listener is a call back interface when the conditions are met, a specific method will be executed to perform the corresponding action and it sends the result back to the UI for rendering to let the user know what happened.
 
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/gamecontroller.png" alt="gamecontroller">
 
-In our design, we named the core part of game controller as [`GameBoard.java`](https://github.com/laihaotao/COMP354/blob/master/src/main/java/game/GameBoard.java), its UML is following:
+In our design, we named the core part of the game controller as [`GameBoard.java`](https://github.com/laihaotao/COMP354/blob/master/src/main/java/game/GameBoard.java), its UML is following:
 
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/gameboard_uml.png" alt="gameboard_uml">
 
-Get rid of the setters and getters, the methods begin with `on` are the listener and other methods do exactly what the method's name say.
+Get rid of the setters and getters, the methods begin with `on`  and they are the listeners and other methods do exactly what the method's name say.
 
 ## Description file
 
-Since there is a card game, of course, we need cards to play. So there must a file to list all the available card in the game and what can that card do. The file used to give the card specification is referred as Cards Description File. According to the [rule](https://github.com/laihaotao/COMP354/wiki/Rule), there are three different types of card. Each of them with different abilities, it is the Abilities Description File's responsibility to detail each kind of ability. With the same logic, the Deck Description File lists an amount of cards in order.
 
-In that 3 types of description file, each item in cards description file has an index to link an item in cards description file which has an index to link to an item of abilities description file. All these files can be found under directory [`./src/main/resources/`](https://github.com/laihaotao/COMP354/tree/master/src/main/resources).
+According to the [rule](https://github.com/laihaotao/COMP354/wiki/Rule), there are only three types of card; Energy, Trainer and Pokémon card. However, you can have multiple different types of energy, trainer and Pokémon Cards. For example, you may some Trainer cards that may have different kinds of effects. Different Pokémon cards will have its own amount of Hit Points, and set of abilities. In order for the computer to know which Pokémon cards to create, what abilities a specific Pokémon card have, and what each of the abilities do, we use Description Files. We have three types of description files: cards, deck, and abilities.
+
+
+Abilities Description File:
+
+As the name suggests, the file will describe the abilities. Each line will contain the name of an ability, the damage, and if it is multiple, or single target.
+
+Here is an important note: since each line gives a description of an ability, we store each of those lines in an array of Strings which allow us to access any of these lines faster and the index of this array will serve us as our ability primary key.
+
+Cards Description File: 
+
+This file contains the description of all cards used in game.
+
+A Pokémon card is usually described by the following attributes: the name, Stage level (basic or stage-one), type, amount of hit points, retreat cost if there is any, and the list of abilities associated with the cost, and the ability primary key for each of them.
+A Trainer card is described by the following attributes: the name, and the ability.
+An Energy card is described by the following attribute: the energy Type.
+
+Here is an important note: each line is stored in an array for the same reasons as the Abilities Description File. The index will serve us as the card primary key which will be useful for our deck description files.
+
+Deck Description File:
+
+This file will indicate which Pokémon cards to create in a specific order. Each line in this file contains a number. This number is our card primary key to our array created from our Cards Description File. This will allow to build a stack of cards which is essentially creating a deck of cards.
+
+You may find all these files can be found under directory [`./src/main/resources/`](https://github.com/laihaotao/COMP354/tree/master/src/main/resources).
+
 
 ## Parser
 
