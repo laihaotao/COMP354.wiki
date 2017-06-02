@@ -25,3 +25,16 @@ Because of the reasons outlined previously and our limited time and resource, Ja
 # How is the GUI structured?
 
 The GUI is structured independently from the game logic. In other words, the GUI has no idea about what the game does in terms of logic and the game logic does not know of the GUI. It is simply meant to be a front end to the game and communicate things such as clicking on cards and buttons to the main game code. 
+
+The general rule is that every game component is displayed by it's own gui component. For example, BoardView display a game board, [PlayerView](https://github.com/laihaotao/COMP354/blob/master/src/main/java/ui/PlayerView.java) displays information about a player, [CardView](https://github.com/laihaotao/COMP354/blob/master/src/main/java/ui/CardView.java) about cards and [AbilityView](https://github.com/laihaotao/COMP354/blob/master/src/main/java/ui/AbilityView.java) about abilities. 
+
+Events are sent by registering [PlayerViewListener](https://github.com/laihaotao/COMP354/blob/master/src/main/java/ui/events/PlayerViewListener.java)'s and then GUI classes calling back to the listeners when an event such as a card click or a button click happen.
+
+The supported events are 
+* onHandCardClicked
+* onBenchCardClicked
+* onActiveCardClicked
+* onActiveAbilityClicked
+* onRetreatButtonClicked
+
+The registered listeners are then responsible to transfer the event to the game code, where the logic can take place. 
