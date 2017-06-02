@@ -1,4 +1,6 @@
-# Functional Requirement
+# Requirement
+
+## Functional Requirement
 
 The goal of this project is to implement a card game and make sure that the game follows the specific rules. Of course, we also aim at providing the user a good playing experience and clearly guide on how to play it. This section of the document contains the description of the requirements, the constraints and the quality standards that it must meet. 
 
@@ -15,7 +17,7 @@ In this section, we are going the give a detailed specification of all the featu
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/uc9.png?raw=true" width="450" alt="use case 9">
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/uc10.png?raw=true" width="450" alt="use case 10">
 
-# Constraints and Quality Standards
+## Constraints and Quality Standards
 
 The game's name PokemonGoBack will be referred as PGB in the following section.
 

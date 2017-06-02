@@ -1,4 +1,6 @@
-# Choices
+# GUI Decisions
+
+## Choices
 
 When choosing a way to display information to the user using java, their are generally 4 choices that are considered:
 
@@ -18,11 +20,11 @@ Swing is probably the most used GUI library for java. However, it is extremely d
 
 JavaFX is a new standard GUI library meant to replace Swing in the future. It implements a more modern approach to GUI design and supports patterns such as MVC a lot better. It also provides better ways of creating and styling GUI components using FXML and CSS. 
 
-# What we are using
+## What we are using
 
 Because of the reasons outlined previously and our limited time and resource, JavaFX is the GUI library used on this project. 
 
-# How is the GUI structured?
+## How is the GUI structured?
 
 The GUI is structured independently from the game logic. In other words, the GUI has no idea about what the game does in terms of logic and the game logic does not know of the GUI. It is simply meant to be a front end to the game and communicate things such as clicking on cards and buttons to the main game code. 
 
