@@ -5,4 +5,4 @@
 #### [GUI Decisions](https://github.com/laihaotao/COMP354/wiki/GUI-Decisions)
 #### [Testing Plans](https://github.com/laihaotao/COMP354/wiki/Testing-Plans)
 #### [System Behaviour Analysis](https://github.com/laihaotao/COMP354/wiki/System-Behaviour-Analysis)
-#### [Cost Considerations](https://github.com/laihaotao/COMP354/wiki/Cost-Considerations)
+#### [Cost Considerations](https://github.com/laihaotao/COMP354/wiki/Cost-Consideration)
