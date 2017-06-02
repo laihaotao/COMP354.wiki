@@ -4,7 +4,7 @@ When choosing a way to display information to the user using java, their are gen
 
 *  Console
 
-The console is probably the most obvious choice, but for things that require the display of lots of information and interactivity, developing for the console can be both slow and messy. It lacks in ways to properly display things such as a game board in a way that the user can navigate easily and efficiently. 
+The console is probably the most obvious choice, but for things that require to display of lots of information and interactivity, developing for the console can be both slow and messy. It lacks in ways to properly display things such as a game board in a way that the user can navigate easily and efficiently. 
 
 *  Graphics library
 
@@ -20,7 +20,7 @@ JavaFX is a new standard GUI library meant to replace Swing in the future. It im
 
 # What we are using
 
-Because of the reasons outlined previously, JavaFX is the GUI library used on this project. 
+Because of the reasons outlined previously and our limited time and resource, JavaFX is the GUI library used on this project. 
 
 # How is the GUI structured?
 
