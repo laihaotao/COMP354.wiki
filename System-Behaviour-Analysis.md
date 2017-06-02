@@ -19,7 +19,7 @@ After the game starts:
 
 All of this behaviour is done through out the mouse. The user can simply click on the card that he/she wants to play, and then click on the destination of where the card should be placed.
 
-Here is the sequence: When a player clicks on a card, a onHandCardClicked() method is called which will pass in two arguments (the player and the card), which will allow to call another method named GameBoard(). This method is actually the maincontroller. In this case, it will allow the player to select the card in this case. Once the player selects a Pokémon card in his hand, and then clicks on the Active slot, it will call a method name onActiveCardClicked(). This method will pass in the card to the game controller that the player wants to put a Pokémon as an Active Pokémon.
+Here is the sequence: When a player clicks on a card, a onHandCardClicked() method is called which will pass in two arguments (the player and the card), which will allow to call another method named GameBoard(). This method is actually the main controller. In this case, it will allow the player to select the card in this case. Once the player selects a Pokémon card in his hand, and then clicks on the Active slot, it will call a method name onActiveCardClicked(). This method will pass in the card to the game controller that the player wants to put a Pokémon as an Active Pokémon.
 
 
 2. Pokémon's behaviour
