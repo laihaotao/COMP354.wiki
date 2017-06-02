@@ -79,6 +79,8 @@ In order to get the computer to read the description files and create cards base
 
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/parser.png?raw=true" alt="parser_detail">
 
+![](https://github.com/laihaotao/COMP354/blob/master/img/Parser.png)
+
 ###### Ability Parser
 
 The first step is passing the [abilities.txt](https://github.com/laihaotao/COMP354/blob/master/src/main/resources/abilities.txt) file into the [LanguageTokenizer](https://github.com/laihaotao/COMP354/blob/master/src/main/java/parser/tokenizer/LanguageTokenizer.java). The language tokenizer goes through the file one line at a time and separates the lines into a series of tokens. 
