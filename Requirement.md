@@ -4,7 +4,7 @@
 
 The goal of this project is to implement a card game and make sure that the game follows the specific rules. Of course, we also aim at providing the user a good playing experience and clearly guide on how to play it. This section of the document contains the description of the requirements, the constraints and the quality standards that it must meet. 
 
-In this section, we are going the give a detailed specification of all the features that should be implemented in the project through user cases. A total of 10 use cases has been outlined for this project. Each of them is assigned an identifier, an importance and a difficulty out of 5. An importance of 5 suggests that the use case is crucial for the proper function of the game whereas an importance of 1 suggests that the use case is optional to the main function. Since the resource limited, some use cases may be eventually scoped down.
+In this section, we are going the give a detailed specification of all the features that should be implemented in the project through user cases. A total of 10 use cases have been outlined for this project. Each of them is assigned an identifier, an importance and a difficulty out of 5. An importance of 5 suggests that the use case is crucial for the proper function of the game whereas an importance of 1 suggests that the use case is optional to the main function. Since the resource limited, some use cases may be eventually scoped down.
 
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/uc1.png?raw=true" width="450" alt="use case 1">
 <img src="https://github.com/laihaotao/COMP354/blob/master/img/uc2.png?raw=true" width="450" alt="use case 2">
